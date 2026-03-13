@@ -1,0 +1,37 @@
+
+# 大的数据文件
+*.csv
+*.txt
+*.dat
+*.xyz
+*.eot
+*.fig
+
+# MATLAB临时文件
+*.mat
+*.asv
+*.slxc
+*.mexw64
+
+# Python临时文件
+__pycache__/
+*.pyc
+
+# VSCode
+.vscode/
+
+# 临时文件
+*.tmp
+*.temp
+Thumbs.db
+
+# 系统文件
+.DS_Store
+desktop.ini
+
+# Git
+.git/
+
+# 提取的数据文件
+提取的数据*.csv
+提取的数据*.txt
