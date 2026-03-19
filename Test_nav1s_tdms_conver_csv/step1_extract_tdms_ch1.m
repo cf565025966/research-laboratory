@@ -126,9 +126,10 @@ t0 = parse_user_time(startStr);
 % 生成 N 个时间点，步长 0.1 秒
 secStep = seconds(0.1);
 timeVec = t0 + secStep * (0:N-1);
-% 输出为字符串，保留毫秒（mm 月份，MM 分钟）
-fmtTimeFine = 'yyyy-mm-dd_HH:MM:SS.FFF';
-timeStr = string(datestr(timeVec, fmtTimeFine));
+% 输出为字符串，保留毫秒（使用 datetime 格式：MM 月份，mm 分钟，ss 秒）
+fmtTimeFine = 'yyyy-MM-dd_HH:mm:ss.SSS';
+timeVec.Format = fmtTimeFine;
+timeStr = string(timeVec);
 
 % 6) 电压 -> 加速度 -> mGal
 acc = ch1_seg * 9.8 / 40;   % 电压转加速度
@@ -159,7 +160,7 @@ if fid < 0
 end
 fprintf(fid, 'time,mGal_filtered\n');
 for i = 1:numel(mgal_filt)
-    fprintf(fid, '%s,%.15f\n', datestr(t_ds(i), 'yyyy-mm-dd_HH:MM:SS.FFF'), mgal_filt(i));
+    fprintf(fid, '%s,%.15f\n', char(datetime(t_ds(i), 'Format', 'yyyy-MM-dd_HH:mm:ss.SSS')), mgal_filt(i));
 end
 fclose(fid);
 
@@ -184,9 +185,9 @@ end
 rangePath = fullfile(lvboDir, 'step2_time_range.txt');
 fidRange = fopen(rangePath, 'w');
 if fidRange >= 0
-    fmtCache = 'yyyy-mm-dd_HH:MM:SS';
-    fprintf(fidRange, '%s\n%s\n', datestr(step2StartTime, fmtCache), ...
-        datestr(step2EndTime, fmtCache));
+    fmtCache = 'yyyy-MM-dd_HH:mm:ss';
+    fprintf(fidRange, '%s\n%s\n', char(datetime(step2StartTime, 'Format', fmtCache)), ...
+        char(datetime(step2EndTime, 'Format', fmtCache)));
     fclose(fidRange);
     % 再次读取以验证格式正确，避免月/分混淆
     cached = fileread(rangePath);
@@ -196,8 +197,8 @@ if fidRange >= 0
     catch
         error('step2_time_range.txt 写入后格式异常，请检查: %s', cached);
     end
-    fprintf('Step2 时间范围已写入：%s ~ %s (目录: %s)\n', datestr(step2StartTime, fmtCache), ...
-        datestr(step2EndTime, fmtCache), rangePath);
+    fprintf('Step2 时间范围已写入：%s ~ %s (目录: %s)\n', char(datetime(step2StartTime, 'Format', fmtCache)), ...
+        char(datetime(step2EndTime, 'Format', fmtCache)), rangePath);
 else
     warning('无法写入 Step2 时间范围：%s', rangePath);
 end

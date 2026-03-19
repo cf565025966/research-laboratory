@@ -47,7 +47,7 @@ merged = sortrows(merged, 'time');
 
 % 输出（CSV + XLSX，便于双击打开；保留 datetime 列）
 timeDT  = merged.time; % datetime
-timeStr = string(datestr(timeDT, 'yyyy-mm-dd HH:MM:SS.FFF'));
+timeStr = string(datetime(timeDT, 'Format', 'yyyy-MM-dd HH:mm:ss.SSS'));
 outTbl = table(timeDT, timeStr, merged.mGal_filtered, merged.lon, merged.lat, ...
     merged.heading_deg, merged.speed_kn, merged.eot, ...
     'VariableNames', {'time','time_str','mGal_filtered','lon','lat','heading_deg','speed_kn','eot'});
@@ -75,7 +75,7 @@ dataCell = table2cell(outTbl);
 for c = 1:numel(colNames)
     colData = outTbl{:, c};
     if isdatetime(colData)
-        dataCell(:, c) = cellstr(datestr(colData, 'yyyy-mm-dd HH:MM:SS.FFF'));
+        dataCell(:, c) = cellstr(string(datetime(colData, 'Format', 'yyyy-MM-dd HH:mm:ss.SSS')));
     elseif isstring(colData)
         dataCell(:, c) = cellstr(colData);
     end
